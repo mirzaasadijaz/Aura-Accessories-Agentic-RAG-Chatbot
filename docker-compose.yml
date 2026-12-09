@@ -1,18 +1,18 @@
-version: '3.8'
-
 services:
-  ai-agent:
-    image: mirzaasadijaz/enterprise-ai-agent:latest
-    container_name: ai-agent-container
-    
+  aura-assistant:
+    build: .
+    image: aura-assistant:local
+    container_name: aura-assistant
     env_file:
       - .env
-      
     ports:
       - "8000:8000"
-      
     volumes:
-      - ./chroma_db:/app/chroma_db
-      - ./chat_memory.db:/app/chat_memory.db
-      
+      # Conversation memory and the vector index survive restarts.
+      - aura-storage:/app/storage
+      # Uncomment to edit the catalog and policies on the host:
+      # - ./data:/app/data
     restart: unless-stopped
+
+volumes:
+  aura-storage:

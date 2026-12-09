@@ -1,18 +1,20 @@
-langchain
-langgraph
-langchain-core
-langchain-groq
-langchain-chroma
-langchain-community
-langchain-huggingface
-sentence-transformers
-tavily-python
-streamlit
-pymupdf
-docx2txt
-python-dotenv
-fastapi
-uvicorn
-python-multipart
-langgraph-checkpoint-sqlite
+# Runtime dependencies (tested with Python 3.12 and 3.13, December 2026)
+fastapi==0.165.2
+uvicorn==0.56.0
+python-multipart==0.0.34
+python-dotenv==1.2.4
+pydantic==2.14.4
+httpx==0.29.0
 
+# Agent and LLM
+langchain-core==1.9.2
+langgraph==1.2.25
+langgraph-checkpoint-sqlite==3.1.3
+langchain-groq==1.2.1
+
+# Policy retrieval (Chroma ships its own ONNX MiniLM embeddings: no PyTorch needed)
+chromadb==1.5.9
+
+# Optional: PDF and DOCX policy uploads
+pymupdf==2.2
+docx2txt==0.9
