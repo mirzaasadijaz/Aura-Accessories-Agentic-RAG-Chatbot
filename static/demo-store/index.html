@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Accessories — Demo Store</title>
+  <link rel="stylesheet" href="/static/site.css">
+  <link rel="stylesheet" href="/static/demo-store/demo.css">
+</head>
+<body>
+  <div class="demo-banner" role="note"><strong>Demo store.</strong> Aura Accessories is fictional. Products, prices, stock and policies are sample data, and no orders can be placed.</div>
+  <header class="topbar">
+    <a class="logo" href="/demo">Aura <span>Accessories</span></a>
+    <nav aria-label="Store"><a href="#shop">Shop</a><a href="#policies">Policies</a><a href="/">About Aura Assistant</a></nav>
+  </header>
+
+  <section class="store-hero">
+    <div class="container">
+      <p class="eyebrow">New season</p>
+      <h1>Handbags, watches and jewelry for every day.</h1>
+      <p>Questions about sizes, stock or shipping? Ask our assistant in the corner. It answers from this store's catalog and policies.</p>
+      <button class="btn" type="button" id="open-chat">Ask the assistant</button>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="shop" aria-labelledby="shop-title">
+      <div class="section-head">
+        <h2 id="shop-title">Shop the collection</h2>
+        <div class="filters" role="group" aria-label="Filter by category" id="filters"></div>
+      </div>
+      <p class="loading" id="products-status">Loading products…</p>
+      <div class="grid" id="products"></div>
+    </section>
+
+    <section id="policies" aria-labelledby="policies-title">
+      <h2 id="policies-title">Store policies</h2>
+      <p class="muted">These are the same documents the assistant retrieves when it answers policy questions.</p>
+      <div id="policy-list" class="policies"></div>
+    </section>
+  </main>
+
+  <footer class="site">Aura Accessories is a fictional demonstration store · Product images are generated placeholders</footer>
+  <script src="/static/demo-store/demo.js" defer></script>
+  <!-- Aura Assistant: this one tag is the whole integration -->
+  <script src="/static/widget/aura-widget.js" data-brand="Aura Accessories" data-accent="#8b5e3c" data-welcome="Hi! I'm the Aura Accessories assistant. Ask me about products, prices, stock, shipping or returns." defer></script>
+</body>
+</html>

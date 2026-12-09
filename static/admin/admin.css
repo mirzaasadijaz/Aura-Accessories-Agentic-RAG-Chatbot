@@ -1,0 +1,14 @@
+.admin{max-width:860px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:20px}
+.panel h1,.panel h2{margin-top:0}
+.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin:10px 0}
+.row.between{justify-content:space-between;align-items:center}
+.grow{flex:1}
+label{display:block;font-weight:600;font-size:14px;margin:8px 0}
+input[type=password],input[type=text],select{display:block;width:100%;margin-top:4px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:400}
+.result{background:#f6f3f0;border:1px solid var(--line);border-radius:10px;padding:12px;white-space:pre-wrap;font-size:13px;max-height:320px;overflow:auto}
+.status{color:#8a1f11}
+.muted{color:var(--muted)}
+.doc-list{padding-left:18px}
+.doc-list li{margin:4px 0}
+.doc-list button{margin-left:8px;font-size:12px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}

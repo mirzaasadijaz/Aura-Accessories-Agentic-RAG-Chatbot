@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Aura Assistant — Admin</title>
+  <link rel="stylesheet" href="/static/site.css">
+  <link rel="stylesheet" href="/static/admin/admin.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/">Aura <span>Admin</span></a>
+    <nav aria-label="Admin"><a href="/demo">Demo store</a><a href="/docs">API docs</a></nav>
+  </header>
+  <main class="container admin">
+    <section class="panel" id="signin">
+      <h1>Catalog &amp; knowledge admin</h1>
+      <p class="muted">Enter the admin token configured in the server's <code>ADMIN_TOKEN</code> environment variable. It is kept only in this browser tab.</p>
+      <form id="signin-form" class="row">
+        <label class="grow">Admin token <input type="password" id="token" autocomplete="off" required minlength="16"></label>
+        <button class="btn" type="submit">Sign in</button>
+      </form>
+      <p class="status" id="signin-status" role="status"></p>
+    </section>
+
+    <div id="workspace" hidden>
+      <section class="panel">
+        <div class="row between"><h2>Status</h2><button class="btn secondary" type="button" id="signout">Sign out</button></div>
+        <pre id="status-box" class="result">Loading…</pre>
+      </section>
+
+      <section class="panel">
+        <h2>Product catalog</h2>
+        <p class="muted">Upload CSV (one row per variant) or JSON. Required fields: product_id, sku, name, category, description, price, currency, stock. Validate first, then publish.</p>
+        <form id="catalog-form">
+          <input type="file" id="catalog-file" accept=".csv,.json" required>
+          <div class="row">
+            <button class="btn secondary" type="submit" data-dry-run="true">Validate only</button>
+            <button class="btn" type="submit" data-dry-run="false">Validate &amp; publish</button>
+          </div>
+        </form>
+        <pre id="catalog-result" class="result" hidden></pre>
+      </section>
+
+      <section class="panel">
+        <h2>Policies &amp; FAQs</h2>
+        <p class="muted">Upload .md, .txt, .pdf or .docx. Uploading a file with the same name replaces that document. The index is rebuilt automatically.</p>
+        <form id="doc-form">
+          <input type="file" id="doc-file" accept=".md,.txt,.pdf,.docx" required>
+          <div class="row">
+            <label class="grow">Title (optional) <input type="text" id="doc-title" maxlength="120"></label>
+            <label>Category <select id="doc-category">
+              <option>general</option><option>shipping</option><option>returns</option><option>refunds</option>
+              <option>sizing</option><option>care</option><option>faq</option></select></label>
+          </div>
+          <label>Source URL shown to customers (optional, starts with / or https://) <input type="text" id="doc-url" maxlength="300"></label>
+          <button class="btn" type="submit">Upload &amp; index</button>
+        </form>
+        <h3>Indexed documents</h3>
+        <ul id="doc-list" class="doc-list"></ul>
+        <button class="btn secondary" type="button" id="reindex">Rebuild index</button>
+        <pre id="doc-result" class="result" hidden></pre>
+      </section>
+    </div>
+  </main>
+  <script src="/static/admin/admin.js" defer></script>
+</body>
+</html>

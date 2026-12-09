@@ -1,15 +1,18 @@
-# Secret Keys
 .env
-
-# Databases & Storage
+.env.*
+!.env.example
+.git
 *.db
-chat_memory.db
+*.db-*
 chroma_db/
-
-# Temporary Upload Files
+storage/
 temp_*
-
-# Python & Virtual Environments
 __pycache__/
+*.pyc
+.pytest_cache/
 venv/
 env/
+.venv/
+tests/
+eval/results/
+docs/screenshots/

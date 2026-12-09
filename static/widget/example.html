@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Assistant — Widget integration example</title>
+  <link rel="stylesheet" href="/static/site.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="/">Your <span>Website</span></a>
+    <nav aria-label="Example"><a href="/">Aura Assistant</a><a href="/demo">Demo store</a></nav>
+  </header>
+  <main class="container">
+    <p class="eyebrow">Integration example</p>
+    <h1>This page stands in for an existing website.</h1>
+    <p>The chat launcher in the bottom-right corner was added with the snippet below. The widget talks to the Aura API, which holds all API keys server-side.</p>
+    <pre class="snippet"><code>&lt;script src="https://YOUR-AURA-API/static/widget/aura-widget.js"
+        data-brand="Your Store"
+        data-accent="#2f6f62"
+        data-welcome="Hi! How can I help you today?"
+        defer&gt;&lt;/script&gt;</code></pre>
+    <p>If the website and the API are on different domains, add the website's origin to <code>ALLOWED_ORIGINS</code> on the API server.</p>
+    <h2>Options</h2>
+    <ul>
+      <li><code>data-api-base</code>: API URL (defaults to the origin the script is loaded from)</li>
+      <li><code>data-brand</code>, <code>data-accent</code>, <code>data-welcome</code>: branding</li>
+      <li><code>data-position="left"</code>: launcher on the left</li>
+      <li><code>data-mode="inline"</code> with <code>data-target="#selector"</code>: render inside a page element</li>
+      <li><code>data-open="true"</code>: start expanded</li>
+    </ul>
+    <p>JavaScript API: <code>AuraAssistant.open()</code>, <code>.close()</code>, <code>.toggle()</code>, <code>.reset()</code>.</p>
+  </main>
+  <script src="/static/widget/aura-widget.js" data-brand="Your Store" data-accent="#2f6f62" data-welcome="Hi! This is the Aura widget running on an example site. Ask me about the demo catalog." defer></script>
+</body>
+</html>
